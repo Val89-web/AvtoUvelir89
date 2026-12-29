@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоЮвелир — Детейлинг-центр и кузовной ремонт без покраски в Салехарде</title>
+    <style>
+        :root {
+            --bg-dark: #111214;
+            --bg-card: #191B1F;
+            --bg-card-hover: #21242A;
+            --accent: #F25C19;
+            --accent-hover: #FF6E2E;
+            --accent-glow: rgba(242, 92, 25, 0.25);
+            --text-main: #FFFFFF;
+            --text-muted: #9FA6B2;
+            --border: #2A2E35;
+            --vk-blue: #0077FF;
+            --max-purple: #5C43F5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 76px;
+            background-image: 
+                radial-gradient(circle at 85% 10%, rgba(242, 92, 25, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 60%, rgba(242, 92, 25, 0.05) 0%, transparent 40%);
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(17, 18, 20, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo-text-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .header-meta {
+            display: none;
+            flex-direction: column;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .header-meta strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 18px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-vk {
+            background: var(--vk-blue);
+            color: #fff;
+        }
+
+        .btn-vk:hover {
+            background: #1A85FF;
+        }
+
+        .btn-sm {
+            padding: 9px 14px;
+            font-size: 13px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 54px 0 64px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(242, 92, 25, 0.12);
+            border: 1px solid rgba(242, 92, 25, 0.35);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 6vw, 58px);
+            font-weight: 900;
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            display: block;
+        }
+
+        .hero-lead {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin-bottom: 28px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .stat-item span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, #1D2025 0%, #141518 100%);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            position: relative;
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 0 0 4px 4px;
+        }
+
+        .hero-card-title {
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .check-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #D1D5DB;
+        }
+
+        .check-icon {
+            color: var(--accent);
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        /* Sections */
+        section {
+            padding: 64px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-head {
+            margin-bottom: 36px;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.15;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            margin-top: 10px;
+            max-width: 640px;
+            font-size: 15px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+        }
+
+        .service-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(242, 92, 25, 0.55);
+            transform: translateY(-3px);
+        }
+
+        .service-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(242, 92, 25, 0.12);
+            border: 1px solid rgba(242, 92, 25, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+
+        .service-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .service-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .service-price {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--accent);
+        }
+
+        /* Calculator */
+        .calc-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .calc-step-title {
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 14px;
+            color: var(--text-main);
+        }
+
+        .car-classes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .class-btn {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 10px;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .class-btn strong {
+            display: block;
+            color: var(--text-main);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .class-btn span {
+            font-size: 11px;
+        }
+
+        .class-btn.active {
+            border-color: var(--accent);
+            background: rgba(242, 92, 25, 0.12);
+            color: var(--text-main);
+        }
+
+        .calc-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .calc-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 13px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            user-select: none;
+        }
+
+        .calc-option:hover {
+            border-color: #454B56;
+        }
+
+        .calc-option.checked {
+            border-color: var(--accent);
+            background: rgba(242, 92, 25, 0.08);
+        }
+
+        .calc-opt-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .calc-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .calc-option.checked .calc-checkbox {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .calc-opt-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .calc-opt-price {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+
+        .calc-summary {
+            background: #131417;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .summary-total {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .summary-list {
+            font-size: 13px;
+            color: #D1D5DB;
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            min-height: 60px;
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 20px;
+        }
+
+        /* Masters & Contacts */
+        .masters-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .master-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .master-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .master-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(242, 92, 25, 0.15);
+            border: 1px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--accent);
+        }
+
+        .master-name {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .master-role {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .location-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .loc-row {
+            margin-bottom: 16px;
+        }
+
+        .loc-row small {
+            display: block;
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 4px;
+        }
+
+        .loc-row strong {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        /* Form & Modal */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 13px 14px;
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 18px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            max-width: 440px;
+            width: 100%;
+            padding: 28px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Mobile Sticky Bar */
+        .mobile-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(17, 18, 20, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            padding: 10px 12px;
+            z-index: 90;
+        }
+
+        .mobile-bar a, .mobile-bar button {
+            padding: 11px 6px;
+            font-size: 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        footer {
+            padding: 32px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        @media (min-width: 768px) {
+            .header-meta {
+                display: flex;
+            }
+            .hero-grid {
+                grid-template-columns: 1.25fr 0.85fr;
+            }
+            .calc-wrapper {
+                grid-template-columns: 1.4fr 0.9fr;
+                padding: 32px;
+            }
+            .calc-options {
+                grid-template-columns: 1fr 1fr;
+            }
+            .masters-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .location-box {
+                grid-template-columns: 1fr 1fr;
+            }
+            .mobile-bar {
+                display: none;
+            }
+            body {
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" rx="8" fill="#1D2025" stroke="#F25C19" stroke-width="1.5"/>
+                <path d="M8 14L20 26L32 14" stroke="#F25C19" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 11L20 18L27 11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="logo-text-wrap">
+                <span class="logo-title">АвтоЮвелир</span>
+                <span class="logo-sub">Салехард</span>
+            </div>
+        </a>
+
+        <div class="header-meta">
+            <strong>г. Салехард, ул. Игарская, 62</strong>
+            <span>Ежедневно с 10:00 до 18:00</span>
+        </div>
+
+        <div class="header-actions">
+            <a href="https://vk.com/autojewele1" target="_blank" rel="noopener" class="btn btn-vk btn-sm">ВКонтакте</a>
+            <a href="tel:+79963212301" class="btn btn-primary btn-sm">Позвонить</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">Детейлинг центр • Салехард</div>
+                <h1>
+                    Кузовной ремонт
+                    <span>без покраски</span>
+                </h1>
+                <p class="hero-lead">
+                    Профессиональный уход, защита кузова керамикой и ювелирное удаление вмятин в Салехарде. Сохраняем заводское ЛКП и идеальный вид вашего автомобиля в условиях Крайнего Севера.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="#calculator" class="btn btn-primary">Рассчитать стоимость</a>
+                    <a href="https://vk.com/im?sel=-224567890" onclick="openModal('Оценка по фото / Запись через ВК'); return false;" class="btn btn-outline">Записаться на осмотр</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>9 услуг</strong>
+                        <span>Полный цикл детейлинга</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>Без покраски</strong>
+                        <span>Сохранение заводского слоя</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>10:00–18:00</strong>
+                        <span>Работаем ежедневно</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-card-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F25C19" stroke-width="2.2">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                    </svg>
+                    Защита авто на Севере
+                </div>
+                <ul class="check-list">
+                    <li><span class="check-icon">✓</span> Вытягивание вмятин без следов и перекраса деталей</li>
+                    <li><span class="check-icon">✓</span> Защита ЛКП от песка, реагентов и перепадов температур</li>
+                    <li><span class="check-icon">✓</span> Восстановление прозрачности оптики и настройка автосвета</li>
+                    <li><span class="check-icon">✓</span> Шумо- и теплоизоляция для комфорта в морозы</li>
+                    <li><span class="check-icon">✓</span> Работаем на современном оборудовании и проверенной химии</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;" onclick="openModal('Консультация мастера')">Узнать свободное окно</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Наш арсенал</span>
+                <h2 class="section-title">Услуги детейлинг-центра</h2>
+                <p class="section-desc">Выполняем полный комплекс работ по восстановлению и защите экстерьера, салона и оптики автомобиля.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- 1 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                            </div>
+                            <span class="service-badge">Топ услуга</span>
+                        </div>
+                        <h3>Удаление вмятин без покраски (PDR)</h3>
+                        <p>Ювелирное выправление вмятин от парковок, града и наледи с полным сохранением заводского лакокрасочного покрытия.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-price">По договорённости</span>
+                        <button class="btn btn-outline btn-sm" onclick="openModal('Удаление вмятин без покраски')">Оценить</button>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                            </div>
+                            <span class="service-badge">Экстерьер</span>
+                        </div>
+                        <h3>Полировка кузова</h3>
+                        <p>Восстановление глубокого блеска, удаление паутинки, матовости и мелких эксплуатационных царапин.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-price">По договорённости</span>
+                        <button class="btn btn-outline btn-sm" onclick="openModal('Полировка кузова')">Записаться</button>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <span class="service-badge">Защита</span>
+                        </div>
+                        <h3>Жидкое стекло и керамика</h3>
+                        <p>Нанесение защитных керамических составов от выгорания, реагентов, мелких сколов и для мощного гидрофоба.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-price">По договорённости</span>
+                        <button class="btn btn-outline btn-sm" onclick="openModal('Жидкое стекло / Керамика')">Записаться</button>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+                            </div>
+                            <span class="service-badge">Интерьер</span>
+                        </div>
+                        <h3>Химчистка салона и подкапотного пространства</h3>
+                        <p>Глубокая очистка кожи, ткани, потолка и пластика от любых загрязнений и запахов, безопасная чистка моторного отсека.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-price">По договорённости</span>
+                        <button class="btn btn-outline btn-sm" onclick="openModal('Химчистка салона')">Записаться</button>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                            </div>
+                            <span class="service-badge">Детали</span>
+                        </div>
+                        <h3>Чистка и восстановление фар и колёс</h3>
+                        <p>Устранение желтизны и мутности оптики, глубокая очистка дисков от металлического налёта и битума.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-price">По договорённости</span>
+                        <button class="btn btn-outline btn-sm" onclick="openModal('Восстановление фар и колёс')">Записаться</button>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                            </div>
+                            <span class="service-badge">Комфорт</span>
+                        </div>
+                        <h3>Шумоизоляция автомобиля</h3>
+                        <p>Снижение дорожного гула и вибраций, дополнительное удержание тепла в салоне в зимний период.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-price">По договорённости</span>
+                        <button class="btn btn-outline btn-sm" onclick="openModal('Шумоизоляция')">Записаться</button>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+                            </div>
+                            <span class="service-badge">Оптика</span>
+                        </div>
+                        <h3>Автосвет</h3>
+                        <p>Улучшение качества освещения дороги, обслуживание и модернизация оптики для безопасной езды в полярную ночь.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-price">По договорённости</span>
+                        <button class="btn btn-outline btn-sm" onclick="openModal('Автосвет')">Записаться</button>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                            </div>
+                            <span class="service-badge">Уход</span>
+                        </div>
+                        <h3>Детейлинг-мойка</h3>
+                        <p>Бережная многофазная мойка кузова, проёмов и труднодоступных мест деликатными составами без риска царапин.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-price">По договорённости</span>
+                        <button class="btn btn-outline btn-sm" onclick="openModal('Детейлинг-мойка')">Записаться</button>
+                    </div>
+                </div>
+
+                <!-- 9 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-top">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            </div>
+                            <span class="service-badge">Проверка</span>
+                        </div>
+                        <h3>Проф. диагностика</h3>
+                        <p>Профессиональный осмотр состояния кузова, ЛКП и систем автомобиля перед покупкой, продажей или комплексом работ.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-price">По договорённости</span>
+                        <button class="btn btn-outline btn-sm" onclick="openModal('Проф. диагностика')">Записаться</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Предварительная смета</span>
+                <h2 class="section-title">Калькулятор стоимости работ</h2>
+                <p class="section-desc">Выберите класс автомобиля и интересующие услуги, чтобы получить ориентировочный расчёт и отправить его мастеру.</p>
+            </div>
+
+            <div class="calc-wrapper">
+                <div>
+                    <div class="calc-step-title">1. Выберите класс вашего автомобиля</div>
+                    <div class="car-classes" id="carClasses">
+                        <button type="button" class="class-btn active" data-mult="1" data-name="Седан / Хэтчбек">
+                            <strong>Седан / Хэтчбек</strong>
+                            <span>Базовый коэффициент</span>
+                        </button>
+                        <button type="button" class="class-btn" data-mult="1.2" data-name="Кроссовер">
+                            <strong>Кроссовер</strong>
+                            <span>Средний габарит</span>
+                        </button>
+                        <button type="button" class="class-btn" data-mult="1.4" data-name="Внедорожник / Пикап">
+                            <strong>Внедорожник</strong>
+                            <span>Повышенный объём</span>
+                        </button>
+                    </div>
+
+                    <div class="calc-step-title">2. Отметьте нужные услуги</div>
+                    <div class="calc-options" id="calcOptions">
+                        <div class="calc-option checked" data-price="3000" data-label="Удаление вмятин (PDR)">
+                            <div class="calc-opt-left">
+                                <div class="calc-checkbox">✓</div>
+                                <span class="calc-opt-name">Удаление вмятин (PDR)</span>
+                            </div>
+                            <span class="calc-opt-price">от 3 000 ₽</span>
+                        </div>
+                        <div class="calc-option" data-price="12000" data-label="Полировка кузова">
+                            <div class="calc-opt-left">
+                                <div class="calc-checkbox"></div>
+                                <span class="calc-opt-name">Полировка кузова</span>
+                            </div>
+                            <span class="calc-opt-price">от 12 000 ₽</span>
+                        </div>
+                        <div class="calc-option" data-price="15000" data-label="Жидкое стекло / Керамика">
+                            <div class="calc-opt-left">
+                                <div class="calc-checkbox"></div>
+                                <span class="calc-opt-name">Жидкое стекло / Керамика</span>
+                            </div>
+                            <span class="calc-opt-price">от 15 000 ₽</span>
+                        </div>
+                        <div class="calc-option" data-price="8000" data-label="Химчистка салона">
+                            <div class="calc-opt-left">
+                                <div class="calc-checkbox"></div>
+                                <span class="calc-opt-name">Химчистка салона</span>
+                            </div>
+                            <span class="calc-opt-price">от 8 000 ₽</span>
+                        </div>
+                        <div class="calc-option" data-price="2500" data-label="Чистка фар / колёс">
+                            <div class="calc-opt-left">
+                                <div class="calc-checkbox"></div>
+                                <span class="calc-opt-name">Чистка фар / колёс</span>
+                            </div>
+                            <span class="calc-opt-price">от 2 500 ₽</span>
+                        </div>
+                        <div class="calc-option" data-price="18000" data-label="Шумоизоляция">
+                            <div class="calc-opt-left">
+                                <div class="calc-checkbox"></div>
+                                <span class="calc-opt-name">Шумоизоляция</span>
+                            </div>
+                            <span class="calc-opt-price">от 18 000 ₽</span>
+                        </div>
+                        <div class="calc-option" data-price="4000" data-label="Автосвет">
+                            <div class="calc-opt-left">
+                                <div class="calc-checkbox"></div>
+                                <span class="calc-opt-name">Автосвет</span>
+                            </div>
+                            <span class="calc-opt-price">от 4 000 ₽</span>
+                        </div>
+                        <div class="calc-option" data-price="2500" data-label="Детейлинг-мойка">
+                            <div class="calc-opt-left">
+                                <div class="calc-checkbox"></div>
+                                <span class="calc-opt-name">Детейлинг-мойка</span>
+                            </div>
+                            <span class="calc-opt-price">от 2 500 ₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calc-summary">
+                    <div>
+                        <div class="summary-label">Ориентировочная стоимость</div>
+                        <div class="summary-total" id="totalPrice">от 3 000 ₽</div>
+                        <div class="summary-list" id="selectedSummary">
+                            Класс: Седан / Хэтчбек<br>
+                            Выбрано: Удаление вмятин (PDR)
+                        </div>
+                        <p class="disclaimer">
+                            * Расчёт является предварительным. Точная стоимость определяется мастером после осмотра автомобиля или оценки по фото (зависит от площади повреждений и состояния ЛКП).
+                        </p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button type="button" class="btn btn-primary" onclick="sendCalcToModal()">Отправить расчёт мастеру</button>
+                        <a href="https://vk.com/autojewele1" target="_blank" rel="noopener" class="btn btn-vk">Написать в группу ВК</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts & Masters -->
+    <section id="contacts">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Прямая связь без посредников</span>
+                <h2 class="section-title">Мастера и контакты в Салехарде</h2>
+            </div>
+
+            <div class="masters-grid">
+                <div class="master-card">
+                    <div class="master-info">
+                        <div class="master-avatar">Н</div>
+                        <div>
+                            <div class="master-name">Николай</div>
+                            <div class="master-role">Мастер детейлинга и кузовного ремонта</div>
+                            <div style="margin-top: 4px; font-weight: 700; color: var(--accent);">+7 (996) 321-23-01</div>
+                        </div>
+                    </div>
+                    <a href="tel:+79963212301" class="btn btn-primary btn-sm">Позвонить</a>
+                </div>
+
+                <div class="master-card">
+                    <div class="master-info">
+                        <div class="master-avatar">Н</div>
+                        <div>
+                            <div class="master-name">Нурик</div>
+                            <div class="master-role">Мастер детейлинга и полировки</div>
+                            <div style="margin-top: 4px; font-weight: 700; color: var(--accent);">+7 (929) 206-04-05</div>
+                        </div>
+                    </div>
+                    <a href="tel:+79292060405" class="btn btn-primary btn-sm">Позвонить</a>
+                </div>
+            </div>
+
+            <div class="location-box">
+                <div>
+                    <div class="loc-row">
+                        <small>Адрес студии</small>
+                        <strong>г. Салехард, ул. Игарская, 62</strong>
+                    </div>
+                    <div class="loc-row">
+                        <small>График работы</small>
+                        <strong>Ежедневно с 10:00 до 18:00</strong>
+                        <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">В праздничные дни (вкл. 4 января) график уточняйте по телефону</div>
+                    </div>
+                    <div class="loc-row">
+                        <small>Социальные сети и мессенджеры</small>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
+                            <a href="https://vk.com/autojewele1" target="_blank" rel="noopener" class="btn btn-vk btn-sm">ВКонтакте (autojewele1)</a>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="openModal('Связь через мессенджер MAX')">Написать в MAX</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 18px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px;">Быстрая запись на осмотр</h3>
+                    <form onsubmit="handleFormSubmit(event, 'Быстрая заявка со страницы')">
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-input" placeholder="Телефон для связи (+7...)" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Марка авто и задача (например: вмятина на двери)">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Записаться к мастеру</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <strong>АвтоЮвелир — Детейлинг центр Салехард</strong> • ул. Игарская, 62 • Тел.: +7 (996) 321-23-01
+    </div>
+</footer>
+
+<!-- Mobile Bottom Bar -->
+<div class="mobile-bar">
+    <a href="tel:+79963212301" style="background: var(--accent); color: #fff;">Позвонить</a>
+    <a href="https://vk.com/autojewele1" target="_blank" rel="noopener" style="background: var(--vk-blue); color: #fff;">ВКонтакте</a>
+    <button type="button" onclick="openModal('Запись через MAX / Онлайн')" style="background: #252830; color: #fff; border: 1px solid var(--border);">MAX / Запись</button>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="orderModal">
+    <div class="modal-card">
+        <button type="button" class="modal-close" onclick="closeModal()">&times;</button>
+        <div id="modalFormBlock">
+            <span class="section-tag">Заявка в АвтоЮвелир</span>
+            <h3 style="font-size: 22px; font-weight: 900; margin-bottom: 8px;" id="modalTitle">Запись на услугу</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;" id="modalSubtitle">Оставьте контакты — мастер Николай или Нурик свяжется с вами в рабочее время (10:00–18:00).</p>
+            <form onsubmit="handleFormSubmit(event, document.getElementById('modalTitle').innerText)">
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" class="form-input" placeholder="Ваш телефон (+7...)" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-input" id="modalComment" placeholder="Автомобиль и комментарий">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+            </form>
+        </div>
+        <div id="modalSuccessBlock" style="display: none; text-align: center; padding: 12px 0;">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(242, 92, 25, 0.15); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 14px;">✓</div>
+            <h3 style="font-size: 22px; font-weight: 900; margin-bottom: 8px;">Заявка принята!</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Мастер свяжется с вами в ближайшее время. Также вы можете сразу написать нам в группу ВКонтакте и приложить фото авто.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="https://vk.com/autojewele1" target="_blank" rel="noopener" class="btn btn-vk">Перейти в ВК АвтоЮвелир</a>
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentMultiplier = 1;
+    let currentClassName = 'Седан / Хэтчбек';
+
+    const classButtons = document.querySelectorAll('.class-btn');
+    const optionItems = document.querySelectorAll('.calc-option');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const selectedSummaryEl = document.getElementById('selectedSummary');
+
+    function updateCalculator() {
+        let baseSum = 0;
+        let selectedLabels = [];
+
+        optionItems.forEach(item => {
+            if (item.classList.contains('checked')) {
+                baseSum += parseInt(item.dataset.price, 10);
+                selectedLabels.push(item.dataset.label);
+            }
+        });
+
+        const finalSum = Math.round((baseSum * currentMultiplier) / 100) * 100;
+        totalPriceEl.textContent = finalSum > 0 ? 'от ' + finalSum.toLocaleString('ru-RU') + ' ₽' : '0 ₽';
+
+        if (selectedLabels.length > 0) {
+            selectedSummaryEl.innerHTML = 'Класс: <strong>' + currentClassName + '</strong><br>Выбрано: ' + selectedLabels.join(', ');
+        } else {
+            selectedSummaryEl.innerHTML = 'Класс: <strong>' + currentClassName + '</strong><br>Выберите хотя бы одну услугу';
+        }
+    }
+
+    classButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            classButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentMultiplier = parseFloat(btn.dataset.mult);
+            currentClassName = btn.dataset.name;
+            updateCalculator();
+        });
+    });
+
+    optionItems.forEach(opt => {
+        opt.addEventListener('click', () => {
+            opt.classList.toggle('checked');
+            const box = opt.querySelector('.calc-checkbox');
+            box.textContent = opt.classList.contains('checked') ? '✓' : '';
+            updateCalculator();
+        });
+    });
+
+    function openModal(title, commentText = '') {
+        document.getElementById('modalFormBlock').style.display = 'block';
+        document.getElementById('modalSuccessBlock').style.display = 'none';
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalComment').value = commentText;
+        document.getElementById('orderModal').classList.add('open');
+    }
+
+    function sendCalcToModal() {
+        const summaryText = selectedSummaryEl.innerText.replace(/\n/g, ' | ') + ' (' + totalPriceEl.textContent + ')';
+        openModal('Расчёт из калькулятора', summaryText);
+    }
+
+    function closeModal() {
+        document.getElementById('orderModal').classList.remove('open');
+    }
+
+    function handleFormSubmit(e, source) {
+        e.preventDefault();
+        document.getElementById('modalFormBlock').style.display = 'none';
+        document.getElementById('modalSuccessBlock').style.display = 'block';
+        document.getElementById('orderModal').classList.add('open');
+    }
+
+    document.getElementById('orderModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+</script>
+
+</body>
+</html>
